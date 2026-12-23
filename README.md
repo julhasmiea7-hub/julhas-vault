@@ -1,5 +1,3 @@
-# JULHAS VAULT
-cd ~/julhas-vault && cat > README.md << 'README_EOF'
 # 🔐 JULHAS VAULT
 
 **A personal, client-side encrypted password manager.**
@@ -73,3 +71,61 @@ JULHAS VAULT is a personal password manager built as a static web app and hosted
 ## 🚀 How to Use
 
 ### 1. Open the app
+
+### 2. Create a GitHub Fine-grained Token
+
+Go to: GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → **Generate new token**
+
+| Setting | Value |
+|---|---|
+| Token name | `julhas-vault-app` |
+| Expiration | 90 days (recommended) |
+| Repository access | **Only select repositories** → `julhas-vault` |
+| Permissions → Repository permissions → Contents | **Read and write** |
+| All other permissions | No access |
+
+**Save the token securely.** It won't be shown again. It is **never saved** by the app — you will type it each session.
+
+### 3. First login
+
+- **Email:** your email
+- **Master Password:** 16+ characters (choose a strong passphrase, e.g. `blue-river-mountain-cat-89`)
+- **GitHub Token:** the token you created
+
+A new vault will be created automatically if none exists.
+
+### 4. Add accounts
+
+- Tap **+ Add**
+- Fill in details (name, category, email, password, recovery info, notes)
+- Use **Generate** for strong passwords
+- Tap **Save**
+
+### 5. Delete accounts (Recycle Bin)
+
+- Delete moves items to **Recycle Bin** (default 7 days, configurable to 14 in Settings)
+- Restore anytime, or **Delete Permanently**
+- Expired items are auto-purged on next login
+
+---
+
+## 🧭 Project Structure
+
+---
+
+## 🧪 Development (Termux / Node.js)
+
+### Prerequisites
+
+- Android + Termux
+- `git`
+- `node` (v18+)
+- `npm`
+
+### Install
+
+```bash
+pkg install git nodejs -y
+git clone git@github.com:julhasmiea7-hub/julhas-vault.git
+cd julhas-vault
+npm install
