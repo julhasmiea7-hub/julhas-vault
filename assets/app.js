@@ -1,4 +1,4 @@
-// JULHAS VAULT — Application Logic
+// JULHAS VAULT — Application Logic v2 (SVG icons + stylish buttons)
 // Wires together auth, storage, crypto, generator modules.
 //
 // ⚠️ Token is NEVER persisted. Refresh = re-login.
@@ -9,12 +9,27 @@
   // ---------- State ----------
 
   const state = {
-    vault: null,       // decrypted vault JSON
-    key: null,         // CryptoKey
-    token: null,       // GitHub token (in-memory only)
-    blob: null,        // current blob (for updated_at, etc.)
+    vault: null,
+    key: null,
+    token: null,
+    blob: null,
     activeCategory: 'all',
     searchQuery: '',
+  };
+
+  // ---------- SVG Icons ----------
+
+  const SVG = {
+    copy: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>',
+    edit: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>',
+    trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>',
+    lock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>',
+    eye: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>',
+    eyeOff: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>',
+    close: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
+    plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>',
+    key: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>',
+    search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>',
   };
 
   // ---------- DOM helpers ----------
@@ -65,7 +80,8 @@
   // ---------- Utility ----------
 
   function showLoading(text) {
-    document.querySelector('.loading-text').textContent = text || 'Working…';
+    const t = document.querySelector('.loading-text');
+    if (t) t.textContent = text || 'Working…';
     els.loading.classList.remove('hidden');
   }
 
@@ -94,7 +110,6 @@
 
   function uuid() {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
-    // Fallback
     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
       const r = Math.floor(Math.random() * 16);
       const v = c === 'x' ? r : (r & 0x3 | 0x8);
@@ -107,7 +122,6 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(text);
       } else {
-        // Fallback for older browsers / non-secure contexts
         const ta = document.createElement('textarea');
         ta.value = text;
         ta.style.position = 'fixed';
@@ -143,7 +157,6 @@
     showLoading('Verifying token…');
 
     try {
-      // 1. Verify token
       const tv = await JulhasStorage.verifyToken(token);
       if (!tv.ok) {
         throw new Error(tv.error || 'Token invalid');
@@ -151,12 +164,10 @@
 
       showLoading('Deriving key (Argon2id)…');
 
-      // 2. Try login first
       let result;
       try {
         result = await JulhasAuth.login(email, password, token);
       } catch (e) {
-        // If no vault exists and first time → create
         if (e.message && e.message.indexOf('No vault found') !== -1) {
           showLoading('Creating new vault…');
           result = await JulhasAuth.createVault(email, password, token);
@@ -166,7 +177,6 @@
         }
       }
 
-      // 3. Success
       state.vault = result.vault;
       state.key = result.key;
       state.token = token;
@@ -249,14 +259,15 @@
     }
     els.emptyState.classList.add('hidden');
 
-    items.forEach(item => {
+    items.forEach((item, idx) => {
       const card = document.createElement('div');
       card.className = 'item-card';
+      card.style.animationDelay = (idx * 40) + 'ms';
 
       const passwordDisplay = item.password
         ? `<div class="item-password-row">
              <span class="item-password-value masked" data-id="${escapeHtml(item.id)}">••••••••</span>
-             <button class="btn btn-icon copy-pw" data-id="${escapeHtml(item.id)}" title="Copy password">📋</button>
+             <button class="btn-icon btn-action copy-pw" data-id="${escapeHtml(item.id)}" title="Copy password">${SVG.copy}</button>
            </div>`
         : '';
 
@@ -272,14 +283,13 @@
         ${emailLine}
         ${passwordDisplay}
         <div class="item-actions">
-          <button class="btn btn-icon edit-item" data-id="${escapeHtml(item.id)}" title="Edit">✏️</button>
-          <button class="btn btn-icon delete-item" data-id="${escapeHtml(item.id)}" title="Delete">🗑️</button>
+          <button class="btn-icon btn-action btn-edit edit-item" data-id="${escapeHtml(item.id)}" title="Edit">${SVG.edit}</button>
+          <button class="btn-icon btn-action btn-delete delete-item" data-id="${escapeHtml(item.id)}" title="Delete">${SVG.trash}</button>
         </div>
       `;
       els.itemsList.appendChild(card);
     });
 
-    // Wire up buttons
     els.itemsList.querySelectorAll('.copy-pw').forEach(btn => {
       btn.addEventListener('click', async () => {
         const item = findItem(btn.dataset.id);
@@ -437,7 +447,6 @@
     if (!state.vault || !state.key || !state.token) return;
     showLoading('Saving to GitHub…');
     try {
-      // Re-encrypt vault payload with a fresh IV
       const payload = await JulhasCrypto.encrypt(
         state.key,
         JSON.stringify(state.vault),
@@ -467,24 +476,35 @@
 
   // ---------- Visibility toggles ----------
 
-  function toggleVisibility(targetId) {
+  function toggleVisibility(targetId, btn) {
     const el = $(targetId);
     if (!el) return;
-    if (el.type === 'password') el.type = 'text';
-    else el.type = 'password';
+    if (el.type === 'password') {
+      el.type = 'text';
+      if (btn) btn.innerHTML = SVG.eyeOff;
+    } else {
+      el.type = 'password';
+      if (btn) btn.innerHTML = SVG.eye;
+    }
   }
 
   // ---------- Event wiring ----------
 
   els.loginForm.addEventListener('submit', handleLogin);
   els.lockBtn.addEventListener('click', lockVault);
+  els.lockBtn.innerHTML = SVG.lock;
 
   els.addBtn.addEventListener('click', () => openItemModal(null));
+  els.addBtn.innerHTML = SVG.plus + ' Add';
+
   els.modalClose.addEventListener('click', closeItemModal);
+  els.modalClose.innerHTML = SVG.close;
+
   els.itemCancel.addEventListener('click', closeItemModal);
   els.itemForm.addEventListener('submit', handleItemSubmit);
 
   els.genPasswordBtn.addEventListener('click', generateNewPassword);
+  els.genPasswordBtn.innerHTML = SVG.key + ' Generate';
   els.itemPassword.addEventListener('input', updateStrengthIndicator);
 
   els.searchInput.addEventListener('input', () => {
@@ -492,11 +512,15 @@
     renderItems();
   });
 
+  // Replace search icon with SVG
+  const searchIconEl = document.querySelector('.search-icon');
+  if (searchIconEl) searchIconEl.innerHTML = SVG.search;
+
   document.querySelectorAll('.toggle-vis').forEach(btn => {
-    btn.addEventListener('click', () => toggleVisibility(btn.dataset.target));
+    btn.innerHTML = SVG.eye;
+    btn.addEventListener('click', () => toggleVisibility(btn.dataset.target, btn));
   });
 
-  // Close modals on background click
   els.itemModal.addEventListener('click', (e) => {
     if (e.target === els.itemModal) closeItemModal();
   });
@@ -504,7 +528,6 @@
     if (e.target === els.confirmModal) els.confirmModal.classList.add('hidden');
   });
 
-  // Esc to close
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (!els.itemModal.classList.contains('hidden')) closeItemModal();
@@ -512,7 +535,6 @@
     }
   });
 
-  // Auto-lock on tab hidden (optional — 5 minutes)
   let hiddenAt = null;
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
@@ -523,7 +545,6 @@
     hiddenAt = null;
   });
 
-  // Initial focus
   window.addEventListener('load', () => {
     els.loginEmail.focus();
   });

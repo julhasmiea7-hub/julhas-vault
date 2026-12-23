@@ -694,3 +694,224 @@ body {
   .item-card { padding: 14px; }
   .brand-title { font-size: 22px; }
 }
+
+/* ============================================
+   v2.1 — Stylish action buttons (Edit / Delete / Copy)
+   ============================================ */
+
+.btn-icon.btn-action {
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid var(--border);
+  color: var(--text-dim);
+  min-width: 38px;
+  min-height: 38px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-icon.btn-action svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s;
+}
+
+.btn-icon.btn-action:hover:not(:disabled) svg {
+  transform: scale(1.1);
+}
+
+/* Edit — indigo glow */
+.btn-icon.btn-edit:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-bright);
+  box-shadow: 0 0 16px var(--accent-glow), inset 0 0 8px rgba(99, 102, 241, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Delete — red glow */
+.btn-icon.btn-delete:hover:not(:disabled) {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: #fca5a5;
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.4), inset 0 0 8px rgba(239, 68, 68, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Copy — green glow */
+.btn-icon.copy-pw:hover:not(:disabled) {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: #6ee7b7;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.4), inset 0 0 8px rgba(16, 185, 129, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Base copy-pw styling (in case it lacks .btn-action) */
+.btn-icon.copy-pw {
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  min-width: 38px;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-icon.copy-pw svg { width: 16px; height: 16px; }
+
+/* Lock button in topbar */
+#lock-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid var(--border);
+  color: var(--text-dim);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  min-width: 38px;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+#lock-btn:hover {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: #fca5a5;
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.4);
+}
+
+#lock-btn svg { width: 18px; height: 18px; }
+
+/* Modal close button */
+#modal-close {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid var(--border);
+  color: var(--text-dim);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  min-width: 36px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+#modal-close:hover {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: #fca5a5;
+  transform: rotate(90deg);
+}
+
+#modal-close svg { width: 16px; height: 16px; }
+
+/* Password visibility toggle buttons */
+.toggle-vis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--text-dim);
+  transition: all 0.2s;
+}
+
+.toggle-vis:hover {
+  color: var(--accent-bright);
+  background: var(--accent-soft);
+}
+
+.toggle-vis svg { width: 18px; height: 18px; }
+
+/* Add button with icon */
+#add-btn {
+  gap: 6px;
+  padding: 11px 18px;
+}
+
+#add-btn svg { width: 16px; height: 16px; }
+
+/* Generate button with icon */
+#gen-password-btn {
+  gap: 6px;
+  display: inline-flex;
+  align-items: center;
+}
+
+#gen-password-btn svg { width: 14px; height: 14px; }
+
+/* Search icon SVG */
+.search-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  left: 12px;
+}
+
+.search-icon svg { width: 16px; height: 16px; }
+
+/* ============================================
+   v2.1 — Item action row polish
+   ============================================ */
+
+.item-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+/* ============================================
+   v2.1 — Password row polish
+   ============================================ */
+
+.item-password-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 12px;
+  background: rgba(10, 10, 20, 0.5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  transition: border-color 0.2s;
+}
+
+.item-password-row:hover {
+  border-color: var(--border-strong);
+}
+
+/* ============================================
+   v2.1 — Smooth scrollbar (dark)
+   ============================================ */
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
