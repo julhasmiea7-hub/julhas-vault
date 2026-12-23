@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0f0f1a">
+  <meta name="theme-color" content="#0a0a14">
   <meta name="referrer" content="no-referrer">
   <title>JULHAS VAULT</title>
   <link rel="stylesheet" href="assets/styles.css">
@@ -55,10 +55,13 @@
   <section id="vault-view" class="view hidden">
     <header class="topbar">
       <div class="topbar-left">
+        <button id="back-btn" class="btn-icon btn-action hidden" title="Back to Vault">←</button>
         <h2 class="topbar-title">🔐 JULHAS VAULT</h2>
       </div>
       <div class="topbar-right">
-        <button id="lock-btn" class="btn btn-icon" title="Lock vault">🔒</button>
+        <button id="recycle-btn" class="btn-icon btn-action" title="Recycle Bin">♻</button>
+        <button id="settings-btn" class="btn-icon btn-action" title="Settings">⚙</button>
+        <button id="lock-btn" class="btn-icon btn-action" title="Lock vault">🔒</button>
       </div>
     </header>
 
@@ -86,7 +89,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <h3 id="modal-title">Add Account</h3>
-        <button id="modal-close" class="btn btn-icon">✕</button>
+        <button id="modal-close" class="btn-icon btn-action">✕</button>
       </div>
 
       <form id="item-form" class="form">
@@ -166,6 +169,26 @@
       <div class="modal-actions">
         <button type="button" id="confirm-no" class="btn btn-ghost">Cancel</button>
         <button type="button" id="confirm-yes" class="btn btn-danger">Yes</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h3>Settings</h3>
+        <button id="settings-close" class="btn-icon btn-action">✕</button>
+      </div>
+      <div class="form-group">
+        <label for="retention-select">Recycle Bin retention</label>
+        <select id="retention-select">
+          <option value="7">7 days</option>
+          <option value="14">14 days</option>
+        </select>
+        <small class="hint">Deleted items are kept for this many days before permanent removal.</small>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="settings-save" class="btn btn-primary">Save</button>
       </div>
     </div>
   </div>

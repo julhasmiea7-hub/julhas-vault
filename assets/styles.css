@@ -915,3 +915,212 @@ body {
 *::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
 }
+
+/* ============================================
+   v2.2 — Topbar layout + new buttons
+   ============================================ */
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Back button in topbar */
+#back-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid var(--border);
+  color: var(--text-dim);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  min-width: 38px;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+#back-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-bright);
+  transform: translateX(-2px);
+}
+
+#back-btn svg { width: 18px; height: 18px; }
+
+/* Recycle button */
+#recycle-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid var(--border);
+  color: var(--text-dim);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  min-width: 38px;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+#recycle-btn:hover {
+  background: var(--warning-soft);
+  border-color: var(--warning);
+  color: var(--warning);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.4);
+}
+
+#recycle-btn svg { width: 18px; height: 18px; }
+
+/* Settings button */
+#settings-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid var(--border);
+  color: var(--text-dim);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  min-width: 38px;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+#settings-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-bright);
+  transform: rotate(45deg);
+}
+
+#settings-btn svg { width: 18px; height: 18px; }
+
+/* ============================================
+   v2.2 — Recycle Bin
+   ============================================ */
+
+.recycle-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, var(--warning-soft) 0%, rgba(245, 158, 11, 0.05) 100%);
+  border: 1.5px solid rgba(245, 158, 11, 0.3);
+  border-radius: var(--radius);
+}
+
+.recycle-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--warning);
+  letter-spacing: 0.3px;
+}
+
+.recycle-hint {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.recycle-card {
+  border-color: rgba(245, 158, 11, 0.25);
+}
+
+.recycle-card:hover {
+  border-color: var(--warning);
+  background: rgba(245, 158, 11, 0.05);
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.15);
+}
+
+.recycle-countdown {
+  margin-bottom: 12px;
+}
+
+.countdown-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  background: var(--warning-soft);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--warning);
+  letter-spacing: 0.3px;
+}
+
+.countdown-badge.urgent {
+  background: var(--danger-soft);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #fca5a5;
+  animation: pulse-urgent 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-urgent {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+}
+
+/* Restore button */
+.btn-restore {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--success-soft);
+  color: var(--success);
+  border: 1.5px solid rgba(16, 185, 129, 0.3);
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-restore:hover {
+  background: var(--success);
+  color: white;
+  border-color: var(--success);
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-restore svg { width: 14px; height: 14px; }
+
+/* ============================================
+   v2.2 — Settings modal specifics
+   ============================================ */
+
+#settings-modal .modal-content {
+  padding-bottom: 24px;
+}
+
+#retention-select {
+  font-size: 15px;
+}
+
+/* ============================================
+   v2.2 — Hidden button (back button when in vault view)
+   ============================================ */
+
+#back-btn.hidden {
+  display: none !important;
+}
+
+/* ============================================
+   v2.2 — Improved category tabs when recycle view
+   ============================================ */
+
+.category-tabs[style*="display: none"] + .items-list {
+  margin-top: 0;
+}
+
