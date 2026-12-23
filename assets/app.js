@@ -351,7 +351,7 @@
     });
 
     els.itemsList.querySelectorAll('.delete-item').forEach(btn => {
-      btn.addEventListener('click', () => window.__JV.window.__JV.confirmDeleteItem(btn.dataset.id));
+      btn.addEventListener('click', () => window.__JV.confirmDeleteItem(btn.dataset.id));
     });
 
     els.itemsList.querySelectorAll('.item-password-value').forEach(el => {
@@ -401,7 +401,7 @@
   }
   if (els.addBtn) {
     els.addBtn.innerHTML = SVG.plus + ' Add';
-    els.addBtn.addEventListener('click', () => window.__JV.window.__JV.openItemModal(null));
+    els.addBtn.addEventListener('click', () => window.__JV.openItemModal(null));
   }
   if (els.searchInput) {
     els.searchInput.addEventListener('input', () => {
