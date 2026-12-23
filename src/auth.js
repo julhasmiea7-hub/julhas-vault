@@ -18,9 +18,8 @@
     ? require('./storage.js')
     : global.JulhasStorage;
 
-  // In-memory state (never persisted)
-  let _activeKey = null;   // CryptoKey for AES-GCM
-  let _activeEmail = null; // lowercased email
+  let _activeKey = null;
+  let _activeEmail = null;
 
   function normalizeEmail(email) {
     return String(email || '').trim().toLowerCase();
@@ -35,28 +34,26 @@
       throw new Error('Master password must be at least 16 characters');
     }
 
-    // Check blob doesn't exist
     const existing = await S.fetchBlob(token);
     if (existing.exists) {
       throw new Error('Vault already exists. Use login instead.');
     }
 
-    // Generate salt + derive key
     const salt = C.generateSalt();
     const key = await C.deriveKey(password, salt);
 
-    // Empty vault
     const vault = {
       owner_email: email.trim(),
       items: [],
       categories: ['gmail', 'facebook', 'finance', 'other'],
-      settings: { auto_lock_minutes: 5 },
+      settings: {
+        auto_lock_minutes: 5,
+        recycle_retention_days: 7,
+      },
     };
 
-    // Encrypt vault payload
     const payload = await C.encrypt(key, JSON.stringify(vault), 'julhas-vault-payload-v1');
 
-    // Build blob
     const emailHash = await S.sha256Hex(normEmail);
     const now = new Date().toISOString();
     const blob = {
@@ -76,14 +73,12 @@
       meta: {
         created_at: now,
         updated_at: now,
-        app_version: '0.1.0',
+        app_version: '0.2.0',
       },
     };
 
-    // Save
     await S.saveBlob(token, blob, 'Create vault: initial blob');
 
-    // Keep key in memory
     _activeKey = key;
     _activeEmail = normEmail;
 
@@ -97,7 +92,6 @@
     if (!normEmail) throw new Error('Email is required');
     if (!password) throw new Error('Master password is required');
 
-    // Fetch blob
     const { exists, blob } = await S.fetchBlob(token);
     if (!exists || !blob) {
       throw new Error('No vault found for this account');
@@ -106,21 +100,16 @@
       throw new Error('Unsupported vault format');
     }
 
-    // Check email hash first (fast fail before expensive Argon2id)
     const enteredEmailHash = await S.sha256Hex(normEmail);
     if (enteredEmailHash !== blob.owner.email_hash) {
-      // Generic error — do not reveal whether email or password was wrong
       throw new Error('Invalid email or master password');
     }
 
-    // Derive key using stored salt and argon2 params
     const salt = C.base64Decode(blob.owner.salt);
     if (salt.length !== C.SALT_LENGTH) {
       throw new Error('Corrupt vault: invalid salt length');
     }
 
-    // Note: We use current C.ARGON2_PARAMS. If blob has different params,
-    // we must respect blob's params for future migration. For v1 they match.
     const p = blob.owner.argon2;
     if (p.memorySize !== C.ARGON2_PARAMS.memorySize ||
         p.iterations !== C.ARGON2_PARAMS.iterations ||
@@ -131,7 +120,6 @@
 
     const key = await C.deriveKey(password, salt);
 
-    // Try decrypt
     let vault;
     try {
       const pt = await C.decrypt(key, blob.payload, 'julhas-vault-payload-v1');
@@ -140,9 +128,17 @@
       throw new Error('Invalid email or master password');
     }
 
-    // Extra defense: check owner_email inside decrypted payload
     if (normalizeEmail(vault.owner_email) !== normEmail) {
       throw new Error('Invalid email or master password');
+    }
+
+    // Backfill defaults for old vaults (migration on read)
+    if (!vault.settings) vault.settings = {};
+    if (typeof vault.settings.recycle_retention_days !== 'number') {
+      vault.settings.recycle_retention_days = 7;
+    }
+    if (typeof vault.settings.auto_lock_minutes !== 'number') {
+      vault.settings.auto_lock_minutes = 5;
     }
 
     _activeKey = key;
@@ -158,19 +154,9 @@
     _activeEmail = null;
   }
 
-  function isUnlocked() {
-    return _activeKey !== null;
-  }
-
-  function getActiveKey() {
-    return _activeKey;
-  }
-
-  function getActiveEmail() {
-    return _activeEmail;
-  }
-
-  // ---------- Exports ----------
+  function isUnlocked() { return _activeKey !== null; }
+  function getActiveKey() { return _activeKey; }
+  function getActiveEmail() { return _activeEmail; }
 
   const api = {
     createVault,
