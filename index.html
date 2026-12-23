@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f0f1a">
+  <meta name="referrer" content="no-referrer">
+  <title>JULHAS VAULT</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+  <div id="loading" class="overlay hidden">
+    <div class="spinner"></div>
+    <p class="loading-text">Working…</p>
+  </div>
+
+  <section id="login-view" class="view">
+    <div class="login-container">
+      <div class="brand">
+        <div class="brand-icon">🔐</div>
+        <h1 class="brand-title">JULHAS VAULT</h1>
+        <p class="brand-subtitle">Personal Password Manager</p>
+      </div>
+
+      <form id="login-form" class="form" autocomplete="off">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="you@example.com">
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Master Password</label>
+          <div class="input-with-toggle">
+            <input type="password" id="login-password" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="At least 16 characters">
+            <button type="button" class="toggle-vis" data-target="login-password" aria-label="Toggle visibility">👁</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="login-token">GitHub Token</label>
+          <input type="password" id="login-token" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+          <small class="hint">Not saved. Required each session.</small>
+        </div>
+
+        <div id="login-error" class="error-message hidden"></div>
+
+        <button type="submit" id="login-btn" class="btn btn-primary btn-block">Unlock Vault</button>
+      </form>
+
+      <p class="login-footer"><small>First time? A new vault will be created automatically.</small></p>
+    </div>
+  </section>
+
+  <section id="vault-view" class="view hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h2 class="topbar-title">🔐 JULHAS VAULT</h2>
+      </div>
+      <div class="topbar-right">
+        <button id="lock-btn" class="btn btn-icon" title="Lock vault">🔒</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="search-input" placeholder="Search accounts…">
+        </div>
+        <button id="add-btn" class="btn btn-primary">+ Add</button>
+      </div>
+
+      <div id="category-tabs" class="category-tabs"></div>
+      <div id="items-list" class="items-list"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">📭</div>
+        <p>No accounts yet</p>
+        <p class="empty-hint">Tap "+ Add" to add your first account</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="item-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Account</h3>
+        <button id="modal-close" class="btn btn-icon">✕</button>
+      </div>
+
+      <form id="item-form" class="form">
+        <input type="hidden" id="item-id">
+
+        <div class="form-group">
+          <label for="item-name">Name *</label>
+          <input type="text" id="item-name" required placeholder="e.g. Personal Gmail">
+        </div>
+
+        <div class="form-group">
+          <label for="item-category">Category</label>
+          <select id="item-category">
+            <option value="gmail">Gmail</option>
+            <option value="facebook">Facebook</option>
+            <option value="finance">Finance</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="item-email">Email</label>
+          <input type="email" id="item-email" placeholder="account email">
+        </div>
+
+        <div class="form-group">
+          <label for="item-username">Username</label>
+          <input type="text" id="item-username" placeholder="optional">
+        </div>
+
+        <div class="form-group">
+          <label for="item-password">Password</label>
+          <div class="input-with-toggle">
+            <input type="password" id="item-password" placeholder="password">
+            <button type="button" class="toggle-vis" data-target="item-password" aria-label="Toggle visibility">👁</button>
+          </div>
+          <div class="password-tools">
+            <button type="button" id="gen-password-btn" class="btn btn-small">Generate</button>
+            <span id="strength-indicator" class="strength-indicator"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="item-recovery-email">Recovery Email</label>
+          <input type="email" id="item-recovery-email" placeholder="optional">
+        </div>
+
+        <div class="form-group">
+          <label for="item-recovery-phone">Recovery Phone</label>
+          <input type="tel" id="item-recovery-phone" placeholder="optional">
+        </div>
+
+        <div class="form-group">
+          <label for="item-backup-codes">Backup Codes</label>
+          <textarea id="item-backup-codes" rows="3" placeholder="One per line"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="item-notes">Notes</label>
+          <textarea id="item-notes" rows="3" placeholder="personal notes"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="item-cancel" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="confirm-modal" class="modal hidden">
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h3 id="confirm-title">Confirm</h3>
+      </div>
+      <p id="confirm-message"></p>
+      <div class="modal-actions">
+        <button type="button" id="confirm-no" class="btn btn-ghost">Cancel</button>
+        <button type="button" id="confirm-yes" class="btn btn-danger">Yes</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="src/vendor/argon2.umd.min.js"></script>
+  <script src="src/crypto.js"></script>
+  <script src="src/storage.js"></script>
+  <script src="src/auth.js"></script>
+  <script src="src/generator.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
