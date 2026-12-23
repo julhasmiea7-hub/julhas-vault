@@ -1,0 +1,24 @@
+{
+  "format": "julhas-vault-blob",
+  "version": 1,
+  "owner": {
+    "email_hash": "88adfbec39e854bd6c0c4b86c27a4acd27a06e6f6f623c370f7acff30dea2cb4",
+    "salt": "RLSM9DeC5ltQCv6B4DpyGbpcXd2amIO2KvnTBuORPak=",
+    "argon2": {
+      "memorySize": 65536,
+      "iterations": 3,
+      "parallelism": 1,
+      "hashLength": 32
+    }
+  },
+  "payload": {
+    "v": 1,
+    "iv": "Q4Ufkt+xS8v2wHKc",
+    "ct": "geDSMlj2zURpQq4dM3sndpPiY275LWiVDB1xL9r5q+jOiIENRKQICq0JcQ44hY9we1Lpg7K7VdEcHJkrBSXbIvZ0+QAe0VrrSEZFcxhkCPzw4NIbnyhdXBvdw/P79Y9HJAtkieA3repcUrY8kGZS+f8iZJnSox7CGGwbHsfVDNZzyW1T1EOYkSX5OcvICK0n8szeBP/kdA=="
+  },
+  "meta": {
+    "created_at": "2026-12-23T13:49:05.697Z",
+    "updated_at": "2026-12-23T13:49:05.697Z",
+    "app_version": "0.1.0"
+  }
+}
